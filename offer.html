@@ -1,0 +1,537 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Публичная оферта Mix3r Coaching — индивидуальные онлайн-занятия по Counter-Strike 2."><meta name="theme-color" content="#080a0f"><link rel="icon" href="./favicon.ico" sizes="any"><link rel="icon" href="./favicon-32.png" sizes="32x32" type="image/png"><title>Публичная оферта — MIX3R Coaching</title><style>
+    :root {
+      --bg: #080a0f;
+      --bg-soft: #0c1119;
+      --panel: #111722;
+      --panel-2: #161e2b;
+      --text: #f3f6fb;
+      --muted: #9aa8ba;
+      --line: rgba(172, 199, 230, .14);
+      --line-strong: rgba(172, 199, 230, .31);
+      --lime: #4fc3ff;
+      --cyan: #78e0cf;
+      --violet: #9b8cff;
+      --orange: #ffb45f;
+      --danger: #ff6b7b;
+      --radius: 22px;
+      --container: 1240px;
+      --header: 74px;
+      --mx: 50%;
+      --my: 20%;
+      --ease-out: cubic-bezier(.16, 1, .3, 1);
+      --ease-soft: cubic-bezier(.22, 1, .36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header) + 18px); }
+    body {
+      margin: 0;
+      min-width: 320px;
+      color: var(--text);
+      background:
+        radial-gradient(700px circle at var(--mx) var(--my), rgba(79, 195, 255, .07), transparent 48%),
+        var(--bg);
+      font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      opacity: .17;
+      background-image:
+        linear-gradient(rgba(255,255,255,.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.055) 1px, transparent 1px);
+      background-size: 52px 52px;
+      mask-image: linear-gradient(to bottom, black, transparent 68%);
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      pointer-events: none;
+      opacity: .035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 140 140' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.9'/%3E%3C/svg%3E");
+    }
+
+    ::selection { color: #07111d; background: var(--lime); }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    button, input, textarea, select { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    :focus-visible { outline: 2px solid var(--lime); outline-offset: 4px; }
+
+    @media (pointer: fine) {
+      html, body, body * {
+        cursor: url("./crosshair-cursor.png") 8 8, crosshair !important;
+      }
+    }
+
+    .container { width: min(calc(100% - 40px), var(--container)); margin-inline: auto; }
+    .section { position: relative; padding: 112px 0; }
+    .section + .section { border-top: 1px solid var(--line); }
+    .skip-link { position: fixed; left: 16px; top: -80px; z-index: 1000; padding: 12px 16px; color: #07111d; background: var(--lime); font-weight: 900; }
+    .skip-link:focus { top: 16px; }
+
+    .progress {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 300;
+      height: 2px;
+      transform: scaleX(0);
+      transform-origin: left;
+      background: linear-gradient(90deg, var(--lime), var(--cyan));
+      box-shadow: 0 0 18px rgba(79,195,255,.55);
+      transition: transform .12s linear;
+    }
+
+    .header {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 200;
+      transition: background .4s ease, border-color .4s ease, transform .45s var(--ease-out);
+      border-bottom: 1px solid transparent;
+    }
+    .header.scrolled { border-color: var(--line); background: rgba(7,9,7,.84); backdrop-filter: blur(18px) saturate(130%); }
+    .nav { min-height: var(--header); display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 1000; letter-spacing: -.04em; font-size: 24px; }
+    .brand-mark { width: 12px; height: 12px; background: var(--lime); box-shadow: 0 0 20px rgba(79,195,255,.7); transform: rotate(45deg); }
+    .nav-links { display: flex; align-items: center; gap: 6px; padding: 5px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255,255,255,.025); }
+    .nav-links a { padding: 8px 12px; border-radius: 999px; color: var(--muted); font-size: 12px; font-weight: 800; transition: color .35s ease, background .35s ease, transform .4s var(--ease-out); }
+    .nav-links a:hover { transform: translateY(-1px); }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); background: rgba(255,255,255,.07); }
+    .menu-button { display: none; width: 46px; height: 46px; border: 1px solid var(--line); border-radius: 14px; color: var(--text); background: var(--panel); cursor: pointer; }
+
+    .button {
+      min-height: 50px;
+      padding: 0 20px;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      overflow: hidden;
+      border: 1px solid var(--line-strong);
+      border-radius: 14px;
+      color: var(--text);
+      background: rgba(255,255,255,.04);
+      font-weight: 900;
+      cursor: pointer;
+      will-change: transform;
+      transition: transform .45s var(--ease-out), border-color .4s ease, background .4s ease, box-shadow .45s var(--ease-out);
+    }
+    .button::before { content: ""; position: absolute; inset: 0; transform: translateX(-110%); background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,.28), transparent 70%); transition: transform .8s var(--ease-soft); }
+    .button:hover { transform: translateY(-4px) scale(1.01); border-color: rgba(255,255,255,.6); background: rgba(255,255,255,.08); box-shadow: 0 14px 34px rgba(0,0,0,.28); }
+    .button:hover::before { transform: translateX(110%); }
+    .button-primary { color: #07111d; border-color: var(--lime); background: var(--lime); box-shadow: 0 0 30px rgba(79,195,255,.16); }
+    .button-primary:hover { border-color: #9bdfff; background: #9bdfff; box-shadow: 0 14px 40px rgba(79,195,255,.25); }
+    .button-small { min-height: 44px; padding-inline: 17px; border-radius: 12px; font-size: 13px; }
+    .arrow { transition: transform .4s var(--ease-out); }
+    .button:hover .arrow { transform: translate(3px,-3px); }
+
+    .kicker { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 18px; color: var(--lime); font-size: 12px; font-weight: 1000; letter-spacing: .14em; text-transform: uppercase; }
+    .kicker::before { content: ""; width: 28px; height: 1px; background: currentColor; }
+    .display, h1, h2, h3 { margin-top: 0; font-weight: 1000; letter-spacing: -.045em; }
+    h1 { margin-bottom: 24px; font-size: clamp(64px, 9.3vw, 142px); line-height: .78; text-transform: uppercase; }
+    h2 { margin-bottom: 18px; font-size: clamp(42px, 6vw, 78px); line-height: .92; text-transform: uppercase; }
+    h3 { margin-bottom: 10px; font-size: 24px; line-height: 1.08; }
+    p { margin-top: 0; }
+    .muted { color: var(--muted); }
+    .accent { color: var(--lime); }
+    .outline-word { color: transparent; -webkit-text-stroke: 1px rgba(243,245,236,.72); }
+    .section-head { margin-bottom: 46px; display: grid; grid-template-columns: minmax(0,1fr) minmax(280px,.5fr); gap: 40px; align-items: end; }
+    .section-head p { max-width: 520px; margin: 0 0 4px auto; color: var(--muted); font-size: 18px; }
+
+    .hero { min-height: 100svh; padding: calc(var(--header) + 48px) 0 34px; display: flex; align-items: center; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0,1.02fr) minmax(400px,.98fr); gap: 48px; align-items: center; }
+    .hero-copy { position: relative; z-index: 2; }
+    .availability { display: inline-flex; align-items: center; gap: 9px; margin-bottom: 36px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); background: rgba(255,255,255,.025); font-size: 12px; font-weight: 750; }
+    .availability-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 5px rgba(79,195,255,.12), 0 0 18px var(--lime); animation: pulse 2s ease-in-out infinite; }
+    .hero-lead { max-width: 680px; margin-bottom: 0; color: #c5ceda; font-size: clamp(18px, 2vw, 23px); line-height: 1.45; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .hero-note { display: flex; align-items: center; gap: 12px; margin-top: 28px; color: var(--muted); font-size: 13px; }
+    .hero-note-avatar { width: 36px; height: 36px; overflow: hidden; border: 1px solid var(--line-strong); border-radius: 50%; }
+    .hero-note-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-visual { position: relative; min-height: 630px; }
+    .hero-frame { position: absolute; inset: 0 0 42px 28px; overflow: hidden; border: 1px solid var(--line-strong); border-radius: 32px; background: var(--panel); transform: rotate(1.5deg); box-shadow: 0 40px 90px rgba(0,0,0,.45); }
+    .hero-frame::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, transparent 55%, rgba(4,7,4,.83)), linear-gradient(90deg, rgba(7,9,7,.25), transparent 40%); }
+    .hero-frame::after { content: ""; position: absolute; inset: 0; z-index: 1; border: 1px solid rgba(255,255,255,.08); border-radius: inherit; }
+    .hero-frame img { width: 100%; height: 100%; object-fit: cover; object-position: 55% center; filter: saturate(.9) contrast(1.05); transform: scale(1.04); transition: transform .8s cubic-bezier(.2,.7,.2,1), filter .8s; }
+    .hero-frame:hover img { transform: scale(1.08); filter: saturate(1.05) contrast(1.08); }
+    .hero-tag { position: absolute; z-index: 3; right: 28px; top: 25px; padding: 10px 13px; border: 1px solid rgba(255,255,255,.25); border-radius: 999px; background: rgba(7,9,7,.5); backdrop-filter: blur(12px); font-size: 11px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; }
+    .hero-rating { position: absolute; z-index: 4; left: 0; bottom: 0; width: min(270px,70%); padding: 22px; border: 1px solid var(--line-strong); border-radius: 24px; background: rgba(13,18,28,.92); box-shadow: 0 24px 50px rgba(0,0,0,.35); backdrop-filter: blur(16px); }
+    .hero-rating-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+    .hero-rating strong { font-size: 46px; line-height: 1; letter-spacing: -.06em; color: var(--lime); }
+    .hero-rating span { color: var(--muted); font-size: 11px; font-weight: 900; text-transform: uppercase; }
+    .rating-track { height: 6px; margin-top: 16px; overflow: hidden; border-radius: 999px; background: rgba(255,255,255,.09); }
+    .rating-track i { display: block; width: 88%; height: 100%; border-radius: inherit; background: linear-gradient(90deg,var(--lime),var(--violet)); box-shadow: 0 0 16px rgba(79,195,255,.5); }
+    .crosshair { position: absolute; z-index: 4; right: -8px; top: 46%; width: 82px; height: 82px; border: 1px solid rgba(79,195,255,.42); border-radius: 50%; animation: spin 18s linear infinite; }
+    .crosshair::before, .crosshair::after { content: ""; position: absolute; background: var(--lime); box-shadow: 0 0 8px rgba(79,195,255,.65); }
+    .crosshair::before { left: 50%; top: -12px; bottom: -12px; width: 1px; }
+    .crosshair::after { top: 50%; left: -12px; right: -12px; height: 1px; }
+
+    .ticker { overflow: hidden; border-block: 1px solid rgba(255,255,255,.18); background: linear-gradient(90deg,#287de8,#7659e8); color: #fff; transform: rotate(-1deg) scale(1.02); }
+    .ticker-track { width: max-content; display: flex; align-items: center; gap: 28px; padding: 13px 0; animation: marquee 28s linear infinite; font-size: 13px; font-weight: 1000; letter-spacing: .12em; text-transform: uppercase; }
+    .ticker-track span::after { content: "◆"; margin-left: 28px; }
+
+    .stats-strip { display: grid; grid-template-columns: repeat(4,1fr); border: 1px solid var(--line); border-radius: var(--radius); background: rgba(255,255,255,.018); }
+    .stat { min-height: 150px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; border-right: 1px solid var(--line); }
+    .stat:last-child { border-right: 0; }
+    .stat span { color: var(--muted); font-size: 11px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; }
+    .stat strong { font-size: clamp(38px,4vw,58px); line-height: 1; letter-spacing: -.06em; }
+    .stat:nth-child(1) strong { color: var(--lime); }
+    .stat:nth-child(2) strong { color: var(--cyan); }
+    .stat:nth-child(3) strong { color: var(--violet); }
+    .stat:nth-child(4) strong { color: var(--orange); }
+
+    .levels { display: grid; grid-template-columns: repeat(2,1fr); gap: 18px; margin-top: 18px; }
+    .level-card { position: relative; min-height: 270px; padding: 30px; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.012)); transition: transform .55s var(--ease-out), border-color .45s ease, background .45s ease, box-shadow .55s var(--ease-out); }
+    .level-card:hover { transform: translateY(-6px); border-color: var(--line-strong); background: linear-gradient(145deg,rgba(79,195,255,.09),rgba(255,255,255,.018)); }
+    .level-card:nth-child(2):hover { background: linear-gradient(145deg,rgba(255,77,95,.08),rgba(255,255,255,.018)); }
+    .level-index { position: absolute; right: 22px; top: 4px; color: rgba(255,255,255,.035); font-size: 190px; line-height: 1; font-weight: 1000; letter-spacing: -.1em; }
+    .level-chip { display: inline-flex; padding: 7px 11px; border: 1px solid rgba(79,195,255,.34); border-radius: 999px; color: var(--lime); font-size: 11px; font-weight: 900; text-transform: uppercase; }
+    .level-card:nth-child(2) .level-chip { color: #ff7482; border-color: rgba(255,77,95,.32); }
+    .level-card h3 { max-width: 410px; margin-top: 50px; font-size: clamp(30px,3.4vw,48px); text-transform: uppercase; }
+    .level-card p { position: relative; z-index: 2; max-width: 500px; margin-bottom: 0; color: var(--muted); font-size: 17px; }
+
+    .proof-grid { display: grid; grid-template-columns: minmax(380px,.82fr) minmax(0,1.18fr); gap: 18px; }
+    .proof-photo { position: relative; min-height: 470px; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); }
+    .proof-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+    .proof-photo:hover img { transform: scale(1.035); }
+    .proof-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg,transparent 58%,rgba(7,9,7,.8)); }
+    .fact-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 10px; }
+    .fact { min-height: 230px; padding: 24px; position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: rgba(255,255,255,.018); transition: transform .5s var(--ease-out), border-color .4s ease, background .4s ease, box-shadow .5s var(--ease-out); }
+    .fact:hover { transform: translateY(-3px); border-color: var(--line-strong); background: rgba(255,255,255,.035); }
+    .fact-number { display: block; margin-bottom: 24px; color: var(--lime); font-size: 11px; font-weight: 1000; letter-spacing: .1em; }
+    .fact p { max-width: 260px; margin: 0; color: #c3ccd9; font-weight: 700; }
+    .proof-actions { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .cases { display: grid; gap: 24px; }
+    .case-card { overflow: hidden; border: 1px solid var(--line); border-radius: 26px; background: rgba(255,255,255,.018); }
+    .case-top { display: grid; grid-template-columns: .62fr 1.38fr; gap: 0; }
+    .case-summary { padding: 34px; display: flex; flex-direction: column; justify-content: space-between; border-right: 1px solid var(--line); }
+    .case-person { color: var(--lime); font-size: 12px; font-weight: 1000; text-transform: uppercase; letter-spacing: .09em; }
+    .case-summary h3 { margin: 12px 0 28px; font-size: clamp(35px,4vw,58px); text-transform: uppercase; }
+    .elo-change { display: flex; align-items: center; gap: 16px; }
+    .elo-value span { display: block; color: var(--muted); font-size: 10px; font-weight: 900; text-transform: uppercase; }
+    .elo-value strong { display: block; font-size: 36px; letter-spacing: -.055em; }
+    .elo-arrow { color: var(--lime); font-size: 28px; }
+    .case-shots { display: grid; grid-template-columns: repeat(2,1fr); gap: 1px; background: var(--line); }
+    .case-shot { position: relative; aspect-ratio: 16/10; overflow: hidden; background: #060910; }
+    .case-shot button { width: 100%; height: 100%; padding: 0; border: 0; color: var(--text); background: none; cursor: zoom-in; }
+    .case-shot img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.75) contrast(1.05); transition: transform .5s, filter .5s; }
+    .case-shot:hover img { transform: scale(1.04); filter: saturate(1) contrast(1.08); }
+    .shot-label { position: absolute; left: 14px; bottom: 14px; padding: 7px 10px; border: 1px solid rgba(255,255,255,.2); border-radius: 999px; background: rgba(7,9,7,.72); backdrop-filter: blur(10px); font-size: 10px; font-weight: 900; text-transform: uppercase; }
+    .case-focus { margin: 0 0 24px; color: var(--muted); font-size: 13px; font-weight: 750; }
+
+    .journey { position: relative; padding-top: 12px; }
+    .journey-line { position: absolute; left: 8%; right: 8%; top: 41px; height: 2px; overflow: hidden; background: var(--line); }
+    .journey-line::after { content: ""; position: absolute; inset: 0; transform: translateX(-72%); background: linear-gradient(90deg,transparent,var(--lime),var(--violet),transparent); animation: journey-flow 5s ease-in-out infinite; }
+    .journey-list { position: relative; display: grid; grid-template-columns: repeat(3,1fr); gap: 26px; }
+    .journey-step { min-width: 0; }
+    .journey-number { width: 58px; height: 58px; position: relative; z-index: 2; display: grid; place-items: center; margin-inline: auto; border: 1px solid var(--line-strong); border-radius: 50%; color: #07111d; background: var(--lime); box-shadow: 0 0 0 10px var(--bg),0 0 30px rgba(79,195,255,.22); font-size: 11px; font-weight: 1000; }
+    .journey-card { min-height: 230px; margin-top: 28px; padding: 28px; position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 24px; background: linear-gradient(150deg,rgba(255,255,255,.038),rgba(255,255,255,.012)); transition: transform .55s var(--ease-out),border-color .45s ease,background .45s ease,box-shadow .55s var(--ease-out); }
+    .journey-card::after { content: attr(data-stage); position: absolute; right: 18px; bottom: -32px; color: rgba(255,255,255,.035); font-size: 150px; line-height: 1; font-weight: 1000; }
+    .journey-card:hover { transform: translateY(-6px); border-color: var(--line-strong); background: linear-gradient(150deg,rgba(79,195,255,.07),rgba(255,255,255,.014)); }
+    .journey-card span { display: block; margin-bottom: 44px; color: var(--lime); font-size: 10px; font-weight: 1000; letter-spacing: .12em; text-transform: uppercase; }
+    .journey-card h3 { position: relative; z-index: 1; margin-bottom: 10px; font-size: 29px; text-transform: uppercase; }
+    .journey-card p { position: relative; z-index: 1; max-width: 310px; margin: 0; color: var(--muted); }
+
+    .format-head { margin: 78px 0 24px; display: flex; align-items: end; justify-content: space-between; gap: 24px; }
+    .format-head h3 { margin: 0; font-size: clamp(34px,4.6vw,58px); text-transform: uppercase; }
+    .format-head p { max-width: 360px; margin: 0; color: var(--muted); }
+    .format-grid { width: 100%; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+    .format-card { min-height: 200px; padding: 26px; position: relative; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 20px; background: rgba(255,255,255,.018); transition: transform .55s var(--ease-out),border-color .45s ease,background .45s ease,box-shadow .55s var(--ease-out); }
+    .format-card:hover { transform: translateY(-5px); border-color: var(--line-strong); background: rgba(79,195,255,.055); }
+    .format-card > span { display: block; margin-bottom: auto; padding-bottom: 34px; color: var(--lime); font-size: 10px; font-weight: 1000; letter-spacing: .12em; text-transform: uppercase; }
+    .format-card h3 { margin-bottom: 10px; font-size: 21px; text-transform: uppercase; }
+    .format-card p { margin: 0; color: var(--muted); font-size: 14px; }
+
+    .process-footer { margin-top: 12px; display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; }
+    .process-note { min-height: 150px; padding: 24px; border: 1px solid var(--line); border-radius: 18px; background: rgba(255,255,255,.018); }
+    .process-note span { display: block; margin-bottom: 8px; color: var(--lime); font-size: 10px; font-weight: 1000; text-transform: uppercase; letter-spacing: .1em; }
+    .process-note strong { font-size: 17px; }
+    .process-note p { max-width: 760px; margin: 9px 0 0; color: var(--muted); }
+
+    .learn-head { margin: 72px 0 28px; max-width: 760px; }
+    .learn-head h3 { margin-bottom: 0; font-size: clamp(34px,4.6vw,58px); text-transform: uppercase; }
+    .learn-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
+    .learn-card { position: relative; min-height: 270px; padding: 28px; overflow: hidden; border: 1px solid var(--line); border-radius: 22px; background: linear-gradient(150deg,rgba(255,255,255,.035),rgba(255,255,255,.012)); transition: transform .55s var(--ease-out),border-color .45s ease,background .45s ease,box-shadow .55s var(--ease-out); }
+    .learn-card:hover { transform: translateY(-5px); border-color: var(--line-strong); background: linear-gradient(150deg,rgba(79,195,255,.075),rgba(255,255,255,.015)); }
+    .learn-code { display: inline-flex; align-items: center; gap: 8px; color: var(--lime); font-size: 10px; font-weight: 1000; letter-spacing: .12em; text-transform: uppercase; }
+    .learn-code::before { content: ""; width: 8px; height: 8px; border: 1px solid currentColor; transform: rotate(45deg); }
+    .learn-card h3 { margin: 64px 0 12px; font-size: 28px; text-transform: uppercase; }
+    .learn-card p { margin: 0; color: var(--muted); }
+
+    .pricing-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; align-items: stretch; }
+    .price-card { position: relative; min-height: 450px; padding: 30px; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 24px; background: rgba(255,255,255,.018); transition: transform .6s var(--ease-out), border-color .45s ease, box-shadow .6s var(--ease-out); }
+    .price-card:hover { transform: translateY(-7px); border-color: var(--line-strong); box-shadow: 0 28px 60px rgba(0,0,0,.32); }
+    .price-card.featured { border-color: rgba(79,195,255,.55); background: linear-gradient(160deg,rgba(79,195,255,.12),rgba(255,255,255,.018) 42%); }
+    .price-card.featured::before { content: ""; position: absolute; width: 260px; height: 260px; right: -100px; top: -110px; border-radius: 50%; background: rgba(79,195,255,.15); filter: blur(20px); }
+    .price-badge { align-self: flex-start; min-height: 26px; padding: 5px 9px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: 9px; font-weight: 1000; letter-spacing: .1em; text-transform: uppercase; }
+    .featured .price-badge { color: #07111d; border-color: var(--lime); background: var(--lime); }
+    .price-card h3 { margin: 34px 0 4px; font-size: 29px; text-transform: uppercase; }
+    .duration { color: var(--muted); font-size: 13px; }
+    .price { margin: 28px 0; font-size: clamp(42px,4vw,58px); line-height: 1; font-weight: 1000; letter-spacing: -.06em; }
+    .price-list { margin: 0 0 28px; padding: 0; display: grid; gap: 11px; list-style: none; color: #c5ceda; }
+    .price-list li { display: grid; grid-template-columns: 18px 1fr; gap: 8px; }
+    .price-list li::before { content: "✓"; color: var(--lime); font-weight: 1000; }
+    .price-card .button { width: 100%; margin-top: auto; }
+    .payment { margin-top: 18px; padding: 22px 26px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 32px; border: 1px solid var(--line); border-radius: 18px; color: var(--muted); font-size: 13px; }
+    .payment strong { color: var(--text); }
+
+    .faq { margin-top: 72px; display: grid; grid-template-columns: .7fr 1.3fr; gap: 52px; align-items: start; }
+    .faq-intro { position: sticky; top: calc(var(--header) + 28px); }
+    .faq-intro h3 { margin-bottom: 14px; font-size: clamp(38px,5vw,62px); text-transform: uppercase; }
+    .faq-intro p { max-width: 390px; color: var(--muted); }
+    .faq-list { border-top: 1px solid var(--line); }
+    .faq-item { border-bottom: 1px solid var(--line); }
+    .faq-item summary { min-height: 86px; display: grid; grid-template-columns: 1fr 34px; gap: 20px; align-items: center; cursor: pointer; list-style: none; font-size: 18px; font-weight: 850; }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after { content: "+"; width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid var(--line-strong); border-radius: 50%; color: var(--lime); transition: transform .45s var(--ease-out),background .4s ease; }
+    .faq-item[open] summary::after { transform: rotate(45deg); background: rgba(79,195,255,.09); }
+    .faq-answer { max-width: 680px; padding: 0 54px 26px 0; color: var(--muted); }
+    .faq-answer p { margin: 0; }
+
+    .application { display: grid; grid-template-columns: .8fr 1.2fr; overflow: hidden; border: 1px solid var(--line); border-radius: 28px; background: var(--panel); }
+    .application-copy { position: relative; padding: 46px; overflow: hidden; background: linear-gradient(145deg,#4fc3ff,#8583ff); color: #07111d; }
+    .application-copy::after { content: "M"; position: absolute; right: -35px; bottom: -120px; color: rgba(7,9,7,.08); font-size: 420px; line-height: 1; font-weight: 1000; }
+    .application-copy .kicker { color: #07111d; }
+    .application-copy h2 { position: relative; z-index: 1; font-size: clamp(46px,5vw,74px); }
+    .application-copy p { position: relative; z-index: 1; max-width: 430px; font-size: 18px; font-weight: 650; }
+    .application-form { padding: 42px; }
+    .field-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 16px; }
+    .field { display: grid; gap: 8px; }
+    .field-full { grid-column: 1 / -1; }
+    .field label { color: var(--muted); font-size: 10px; font-weight: 1000; letter-spacing: .1em; text-transform: uppercase; }
+    .field input, .field textarea, .field select { width: 100%; border: 1px solid var(--line); border-radius: 13px; color: var(--text); background: #0c1119; transition: border-color .4s ease, background .4s ease, box-shadow .4s ease; }
+    .field input, .field select { min-height: 52px; padding: 0 14px; }
+    .field textarea { min-height: 114px; padding: 14px; resize: vertical; }
+    .field input:focus, .field textarea:focus, .field select:focus { outline: 0; border-color: var(--lime); background: #101827; }
+    .field input::placeholder, .field textarea::placeholder { color: #66758c; }
+    .field select:invalid { color: #66758c; }
+    .form-footer { margin-top: 18px; display: flex; align-items: center; gap: 16px; }
+    .form-status { min-height: 20px; color: var(--lime); font-size: 12px; }
+
+    .footer { padding: 32px 0; border-top: 1px solid var(--line); }
+    .footer-row { display: flex; align-items: center; justify-content: space-between; gap: 18px; color: var(--muted); font-size: 13px; }
+    .footer-brand { color: var(--text); font-weight: 1000; font-size: 18px; }
+    .telegram-float { position: fixed; right: 20px; bottom: 20px; z-index: 120; width: 54px; height: 54px; display: none; place-items: center; border: 1px solid #9bdfff; border-radius: 18px; color: #07111d; background: var(--lime); box-shadow: 0 18px 40px rgba(0,0,0,.3),0 0 24px rgba(79,195,255,.28); font-size: 22px; font-weight: 1000; }
+
+    .lightbox { position: fixed; inset: 0; z-index: 500; padding: 26px; display: none; place-items: center; background: rgba(3,4,3,.92); backdrop-filter: blur(16px); }
+    .lightbox.open { display: grid; }
+    .lightbox-dialog { width: min(1100px,100%); max-height: calc(100vh - 52px); display: grid; grid-template-rows: minmax(0,1fr) auto; overflow: hidden; border: 1px solid var(--line-strong); border-radius: 20px; background: var(--panel); }
+    .lightbox-image-wrap { min-height: 0; display: grid; place-items: center; overflow: auto; background: #060910; }
+    .lightbox-image { max-width: 100%; max-height: calc(100vh - 130px); object-fit: contain; }
+    .lightbox-bar { min-height: 58px; padding: 0 18px; display: flex; align-items: center; justify-content: space-between; gap: 20px; color: var(--muted); font-size: 13px; }
+    .lightbox-original { color: var(--lime); font-weight: 850; }
+    .lightbox-close { position: fixed; right: 20px; top: 18px; z-index: 2; width: 44px; height: 44px; border: 1px solid var(--line-strong); border-radius: 50%; color: var(--text); background: var(--panel); font-size: 23px; cursor: pointer; }
+    .lightbox-lock { overflow: hidden; }
+
+    .level-card, .fact, .case-card, .journey-card, .format-card, .process-note, .learn-card, .price-card, .application {
+      will-change: transform;
+    }
+    .process-note, .case-card, .application {
+      transition: transform .55s var(--ease-out), border-color .45s ease, background .45s ease, box-shadow .55s var(--ease-out);
+    }
+    .process-note:hover, .case-card:hover, .application:hover {
+      transform: translateY(-4px);
+      border-color: var(--line-strong);
+      box-shadow: 0 22px 48px rgba(0,0,0,.2);
+    }
+
+    .reveal { opacity: 1; transform: none; filter: none; }
+    .reveal.pending { opacity: 0; transform: translateY(24px) scale(.985); filter: blur(7px); transition: opacity .85s var(--ease-soft), transform .85s var(--ease-out), filter .75s ease; transition-delay: var(--reveal-delay, 0ms); }
+    .reveal.pending.visible { opacity: 1; transform: none; filter: none; }
+
+    @keyframes pulse { 50% { opacity: .55; box-shadow: 0 0 0 9px rgba(79,195,255,0),0 0 12px var(--lime); } }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes marquee { to { transform: translateX(-50%); } }
+    @keyframes journey-flow { 0%,100% { transform: translateX(-72%); } 50% { transform: translateX(72%); } }
+    @keyframes journey-flow-mobile { 0%,100% { transform: translateY(-72%); } 50% { transform: translateY(72%); } }
+
+    @media (max-width: 1060px) {
+      .nav-links { display: none; }
+      .hero-grid { grid-template-columns: 1fr .82fr; gap: 28px; }
+      .hero-visual { min-height: 540px; }
+      .proof-grid { grid-template-columns: 1fr; }
+      .proof-photo { min-height: 470px; }
+      .application { grid-template-columns: 1fr; }
+      .application-copy { min-height: 380px; }
+    }
+
+    @media (max-width: 820px) {
+      :root { --header: 66px; }
+      .container { width: min(calc(100% - 28px),var(--container)); }
+      .section { padding: 82px 0; }
+      .header .button-small { display: none; }
+      .menu-button { display: grid; place-items: center; }
+      .nav-links { position: absolute; top: calc(100% + 8px); left: 14px; right: 14px; padding: 12px; display: none; align-items: stretch; flex-direction: column; border-radius: 18px; background: rgba(11,14,11,.96); backdrop-filter: blur(18px); }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 12px 14px; font-size: 13px; }
+      .hero { min-height: auto; padding-top: calc(var(--header) + 46px); }
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-visual { min-height: 560px; }
+      .hero-frame { left: 22px; }
+      .section-head { grid-template-columns: 1fr; gap: 12px; }
+      .section-head p { margin-left: 0; }
+      .stats-strip { grid-template-columns: repeat(2,1fr); }
+      .stat:nth-child(2) { border-right: 0; }
+      .stat:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+      .levels { grid-template-columns: 1fr; }
+      .level-card { min-height: 260px; }
+      .case-top { grid-template-columns: 1fr; }
+      .case-summary { min-height: 300px; border-right: 0; border-bottom: 1px solid var(--line); }
+      .journey { padding-top: 0; }
+      .journey-line { left: 28px; right: auto; top: 28px; bottom: 28px; width: 2px; height: auto; }
+      .journey-line::after { inset: 0; transform: translateY(-72%); background: linear-gradient(180deg,transparent,var(--lime),var(--violet),transparent); animation-name: journey-flow-mobile; }
+      .journey-list { grid-template-columns: 1fr; gap: 18px; }
+      .journey-step { display: grid; grid-template-columns: 58px 1fr; gap: 22px; align-items: start; }
+      .journey-number { margin: 0; }
+      .journey-card { min-height: 0; margin-top: 0; }
+      .format-grid { grid-template-columns: repeat(2,1fr); }
+      .format-head { align-items: flex-start; flex-direction: column; }
+      .process-footer { grid-template-columns: repeat(2,1fr); }
+      .pricing-grid { grid-template-columns: 1fr; }
+      .price-card { min-height: auto; }
+      .price-card .button { margin-top: 20px; }
+      .learn-grid { grid-template-columns: 1fr; }
+      .learn-card { min-height: 260px; }
+      .learn-card h3 { margin-top: 62px; }
+      .faq { grid-template-columns: 1fr; gap: 24px; }
+      .faq-intro { position: static; }
+      .telegram-float { display: grid; }
+    }
+
+    @media (max-width: 560px) {
+      h1 { font-size: clamp(58px,21vw,94px); }
+      h2 { font-size: clamp(38px,13vw,60px); }
+      .hero-visual { min-height: 480px; }
+      .hero-frame { inset: 0 0 36px 12px; border-radius: 24px; }
+      .hero-rating { width: 220px; padding: 18px; }
+      .hero-rating strong { font-size: 38px; }
+      .crosshair { right: -18px; width: 64px; height: 64px; }
+      .stats-strip { grid-template-columns: 1fr; }
+      .stat { min-height: 135px; border-right: 0; border-bottom: 1px solid var(--line); }
+      .stat:last-child { border-bottom: 0; }
+      .fact-grid { grid-template-columns: 1fr; }
+      .proof-photo { min-height: 470px; }
+      .case-shots { grid-template-columns: 1fr; }
+      .case-summary { padding: 24px; }
+      .journey-step { grid-template-columns: 48px 1fr; gap: 14px; }
+      .journey-number { width: 48px; height: 48px; box-shadow: 0 0 0 7px var(--bg),0 0 24px rgba(79,195,255,.2); }
+      .journey-line { left: 23px; top: 24px; bottom: 24px; }
+      .journey-card { padding: 23px; border-radius: 20px; }
+      .journey-card span { margin-bottom: 28px; }
+      .format-grid { grid-template-columns: 1fr; }
+      .format-card { min-height: 0; }
+      .format-card > span { margin-bottom: 34px; }
+      .process-footer { grid-template-columns: 1fr; }
+      .application-copy, .application-form { padding: 30px 22px; }
+      .application-copy { min-height: 340px; }
+      .field-grid { grid-template-columns: 1fr; }
+      .field-full { grid-column: auto; }
+      .form-footer { align-items: stretch; flex-direction: column; }
+      .footer-row { align-items: flex-start; flex-direction: column; }
+      .lightbox { padding: 12px; }
+      .lightbox-close { right: 12px; top: 12px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .reveal.pending { opacity: 1; transform: none; filter: none; }
+    }
+  
+.offer-copy{max-width:900px;color:#c5ceda;font-size:16px;line-height:1.75}.offer-copy h3{margin:38px 0 12px;color:var(--text);font-size:clamp(21px,2.4vw,28px);letter-spacing:-.025em;text-transform:none}.offer-copy p{margin:0 0 13px}.offer-copy ul{padding-left:24px;margin:8px 0 18px}.offer-copy li{padding-left:5px;margin:6px 0}.offer-copy a{color:var(--lime);text-decoration:underline;text-underline-offset:3px}.offer-copy strong{color:var(--text)}
+</style></head><body><div class="progress" id="progress"></div><header class="header" id="header"><div class="container nav">
+<a class="brand" href="index.html#top" aria-label="mix3r — на главную"><span class="brand-mark" aria-hidden="true"></span>MIX3R</a>
+<nav class="nav-links" id="navLinks" aria-label="Главная навигация">
+<a href="index.html#about">Обо мне</a><a href="index.html#results">Результаты</a><a href="index.html#process">Обучение</a><a href="index.html#pricing">Цены</a><a class="active" href="offer.html" aria-current="page">Оферта</a>
+</nav><a class="button button-primary button-small" href="https://t.me/mixertren" target="_blank" rel="noopener">Записаться <span class="arrow">↗</span></a>
+<button class="menu-button" id="menuButton" type="button" aria-label="Открыть меню" aria-expanded="false">☰</button>
+</div></header>
+<main id="content" style="padding-top:calc(var(--header) + 52px)">
+<section class="section" style="padding-top:54px">
+<div class="container">
+<div class="section-head"><div><span class="kicker">MIX3R COACHING / ДОКУМЕНТ</span><h1 style="font-size:clamp(42px,7vw,86px);line-height:.95">Публичная<br><span class="outline-word">оферта.</span></h1></div><p>Договор на оказание информационно-консультационных услуг в формате индивидуальных онлайн-занятий по Counter-Strike 2.</p></div>
+<div class="level-card" style="min-height:0;margin-bottom:24px;border-color:rgba(255,180,95,.45)"><span class="level-chip" style="color:var(--orange);border-color:rgba(255,180,95,.45)">Перед публикацией заполнить</span><p style="margin-top:16px">В документе оставлены заметные поля для обязательных сведений об Исполнителе и согласования коммерческих условий. До их заполнения и проверки документ не следует считать окончательной офертой.</p></div>
+<article class="offer-copy">
+<h3>1. Общие положения и сведения об Исполнителе</h3>
+<p>1.1. Настоящий документ является предложением заключить договор на изложенных ниже условиях (далее — «Оферта»). Акцепт Оферты осуществляется Заказчиком после ознакомления с её условиями и совершения действий по оформлению и оплате заказа в порядке, согласованном с Исполнителем.</p>
+<p>1.2. Исполнитель: <strong>[УКАЗАТЬ ПОЛНОЕ ФИО САМОЗАНЯТОГО БЕЗ СОКРАЩЕНИЙ]</strong>, плательщик налога на профессиональный доход, ИНН: <strong>[УКАЗАТЬ ИНН]</strong>, город: <strong>[УКАЗАТЬ ГОРОД]</strong>.</p>
+<p>1.3. Контакты Исполнителя: Telegram — <a href="https://t.me/mixertren" target="_blank" rel="noopener">@mixertren</a>; электронная почта — <strong>[УКАЗАТЬ ДЕЙСТВУЮЩИЙ EMAIL]</strong>. Профиль Steam: <a href="https://steamcommunity.com/id/mix3roff/" target="_blank" rel="noopener">steamcommunity.com/id/mix3roff/</a>.</p>
+<p>1.4. Заказчик — физическое лицо, которое обращается за услугами для личных целей и принимает условия Оферты.</p>
+<h3>2. Предмет договора</h3>
+<p>2.1. Исполнитель оказывает Заказчику индивидуальные онлайн-услуги по обучению и консультированию по игре Counter-Strike 2 (CS2), а Заказчик оплачивает выбранную услугу.</p>
+<p>2.2. Услуги носят обучающий и консультационный характер. Они направлены на разбор игровых ситуаций, объяснение игровых принципов и помощь в самостоятельном развитии навыков Заказчика.</p>
+<p>2.3. Услуги не являются гарантией достижения определённого рейтинга, ELO, результата матча, победы, дохода или профессионального статуса. Результат зависит, в том числе, от самостоятельной практики и действий Заказчика.</p>
+<h3>3. Перечень и содержание услуг</h3>
+<p>3.1. В зависимости от выбранного и согласованного формата занятие может включать:</p>
+<ul><li>индивидуальную тренировку по Counter-Strike 2;</li><li>разбор записей матчей (Demo Review) и выявление игровых ошибок;</li><li>работу над Game Sense, принятием решений и пониманием игровых ситуаций;</li><li>разбор позиционирования, перемещения и использования пространства карты;</li><li>работу над прицеливанием и базовыми игровыми механиками;</li><li>рекомендации и индивидуальный план дальнейшего развития.</li></ul>
+<p>3.2. Конкретное содержание занятия определяется с учётом запроса Заказчика и предварительно согласовывается сторонами в переписке.</p>
+<p>3.3. Формат оказания услуг — дистанционно, онлайн. Для занятия Заказчику необходимы устройство с доступом в интернет, Counter-Strike 2 и средства связи, согласованные сторонами.</p>
+<h3>4. Стоимость услуг</h3>
+<p>4.1. Стоимость индивидуального занятия продолжительностью 60 (шестьдесят) минут составляет <strong>30 (тридцать) долларов США</strong> либо эквивалент в валюте и порядке оплаты, отображённых Заказчику при оформлении заказа.</p>
+<p>4.2. Если стороны согласовали иной объём или формат услуги, стоимость и продолжительность должны быть отдельно согласованы до оплаты.</p>
+<p>4.3. Комиссии платёжных сервисов и возможные расходы при конвертации валюты определяются соответствующими платёжными организациями и отображаются ими до подтверждения платежа, если применимо.</p>
+<h3>5. Оформление заказа и оплата</h3>
+<p>5.1. Для оформления заказа Заказчик связывается с Исполнителем через Telegram или электронную почту, сообщает желаемый формат занятия и согласовывает доступное время.</p>
+<p>5.2. До оплаты Исполнитель подтверждает выбранную услугу, её стоимость, продолжительность, предполагаемую дату и время, а также способ подключения.</p>
+<p>5.3. Оплата производится способом, который Исполнитель сообщил Заказчику для соответствующего заказа. Заказ считается оплаченным после подтверждения поступления денежных средств.</p>
+<p>5.4. На дату публикации настоящей редакции автоматическая оплата на сайте не заявляется. Если для заказа используется платёжная ссылка или платёжная форма, Заказчик должен проверить сумму и назначение платежа до его подтверждения.</p>
+<h3>6. Согласование времени и порядок оказания услуг</h3>
+<p>6.1. Дата и время занятия согласовываются сторонами индивидуально в переписке. Время считается подтверждённым после явного согласия обеих сторон.</p>
+<p>6.2. После подтверждения оплаты Исполнитель направляет Заказчику инструкции для подключения и/или необходимые сведения для подготовки к занятию.</p>
+<p>6.3. Услуга оказывается в согласованное время онлайн. В ходе занятия Исполнитель предоставляет устные объяснения, рекомендации и разбор игровых ситуаций в пределах согласованной услуги.</p>
+<p>6.4. Заказчик обязуется своевременно подключиться, обеспечить работоспособность своего оборудования и программ, а также предоставить материалы, необходимые для согласованного разбора, если они требуются.</p>
+<p>6.5. Если Заказчик не может присутствовать в согласованное время, он должен без промедления связаться с Исполнителем для решения вопроса о переносе или отмене занятия.</p>
+<h3>7. Права и обязанности сторон</h3>
+<p>7.1. Исполнитель обязуется оказать оплаченную услугу в согласованном объёме и согласованное время, сообщить Заказчику существенную информацию об услуге и поддерживать связь по указанным контактам.</p>
+<p>7.2. Исполнитель вправе запросить у Заказчика сведения и материалы, необходимые для оказания услуги, а также предложить другое время при возникновении обстоятельств, препятствующих проведению занятия.</p>
+<p>7.3. Заказчик обязуется предоставить корректные контактные данные, оплатить заказ, соблюдать согласованное время и не использовать материалы занятия способом, нарушающим права третьих лиц.</p>
+<p>7.4. Заказчик вправе получать информацию об услуге, обращаться с вопросами и требовать оказания оплаченной услуги в согласованном объёме.</p>
+<h3>8. Перенос и отмена занятия</h3>
+<p>8.1. Условия и сроки переноса или отмены занятия должны быть согласованы сторонами до оплаты заказа.</p>
+<p>8.2. <strong>[ВЛАДЕЛЬЦУ САЙТА НЕОБХОДИМО УКАЗАТЬ: за какой срок Заказчик может бесплатно перенести или отменить занятие; что происходит при позднем уведомлении; как действуют стороны, если перенос инициирует Исполнитель.]</strong></p>
+<p>8.3. Если Исполнитель не может провести занятие в согласованное время, стороны согласовывают новое время либо решают вопрос о возврате оплаты за непроведённую услугу.</p>
+<h3>9. Возврат денежных средств</h3>
+<p>9.1. Порядок возврата определяется фактическим объёмом оказанных услуг, обстоятельствами отмены и применимыми обязательными нормами законодательства Российской Федерации.</p>
+<p>9.2. <strong>[ВЛАДЕЛЬЦУ САЙТА НЕОБХОДИМО СОГЛАСОВАТЬ И УКАЗАТЬ: способ подачи заявления на возврат, контакт для обращения, порядок расчёта суммы при частично оказанной услуге и ориентировочный срок обработки обращения.]</strong></p>
+<p>9.3. Никакое условие настоящей Оферты не ограничивает права Заказчика, предоставленные ему императивными нормами законодательства Российской Федерации.</p>
+<h3>10. Ответственность сторон</h3>
+<p>10.1. Стороны несут ответственность в соответствии с применимым законодательством Российской Федерации и условиями заключённого договора.</p>
+<p>10.2. Исполнитель не отвечает за невозможность участия Заказчика в занятии, вызванную неисправностью оборудования, программного обеспечения или интернет-соединения на стороне Заказчика, при условии что Исполнитель со своей стороны готов оказать услугу.</p>
+<p>10.3. Исполнитель не гарантирует конкретный игровой результат, поскольку он зависит от индивидуальных особенностей Заказчика, самостоятельной практики, игровых условий и иных факторов, не контролируемых Исполнителем.</p>
+<h3>11. Обстоятельства непреодолимой силы</h3>
+<p>11.1. Стороны освобождаются от ответственности за неисполнение обязательств в той мере, в которой оно вызвано чрезвычайными и непредотвратимыми при данных условиях обстоятельствами. Сторона, для которой возникли такие обстоятельства, уведомляет другую сторону в разумный срок и стороны согласовывают дальнейшие действия.</p>
+<h3>12. Разрешение споров</h3>
+<p>12.1. Стороны стремятся урегулировать разногласия путём переговоров и направления обращения по контактам, указанным в Оферте.</p>
+<p>12.2. Если договориться не удалось, спор разрешается в порядке, установленном применимым законодательством Российской Федерации. Условия настоящего раздела не ограничивают права потребителя на предусмотренные законом способы защиты.</p>
+<h3>13. Персональные данные</h3>
+<p>13.1. Персональные данные Заказчика обрабатываются для связи, оформления и исполнения заказа, проведения занятия и выполнения обязательств Исполнителя. Подробные сведения об обработке данных размещаются в отдельной Политике обработки персональных данных на сайте.</p>
+<h3>14. Срок действия и изменение Оферты</h3>
+<p>14.1. Оферта действует с момента её публикации на сайте до её отзыва или замены новой редакцией.</p>
+<p>14.2. К заказу применяется редакция условий, с которой Заказчик ознакомился до оплаты. Изменения не должны задним числом ухудшать условия уже оплаченного заказа.</p>
+<h3>15. Реквизиты и контакты Исполнителя</h3>
+<p><strong>Исполнитель:</strong> [ПОЛНОЕ ФИО САМОЗАНЯТОГО]</p>
+<p><strong>Статус:</strong> плательщик налога на профессиональный доход (самозанятый, РФ).</p>
+<p><strong>ИНН:</strong> [ИНН]</p>
+<p><strong>Город:</strong> [ГОРОД]</p>
+<p><strong>Email:</strong> [EMAIL]</p>
+<p><strong>Telegram:</strong> <a href="https://t.me/mixertren" target="_blank" rel="noopener">@mixertren</a></p>
+<p><strong>Steam:</strong> <a href="https://steamcommunity.com/id/mix3roff/" target="_blank" rel="noopener">mix3roff</a></p>
+<p class="muted" style="margin-top:32px">Редакция документа: [УКАЗАТЬ ДАТУ ПУБЛИКАЦИИ].</p>
+</article>
+<div class="hero-actions" style="margin-top:36px"><a class="button" href="index.html">← Вернуться на главную</a><a class="button button-primary" href="https://t.me/mixertren" target="_blank" rel="noopener">Связаться с тренером ↗</a></div>
+</div></section></main>
+<footer class="footer"><div class="container footer-row"><a class="footer-brand" href="index.html#top">MIX3R</a><span>© <span id="year"></span> · Индивидуальное обучение Counter-Strike 2</span><a href="https://t.me/mixertren" target="_blank" rel="noopener">@mixertren ↗</a></div></footer>
+<script>
+(()=>{'use strict';const header=document.getElementById('header');const nav=document.getElementById('navLinks');const button=document.getElementById('menuButton');const update=()=>header.classList.toggle('scrolled',scrollY>12);addEventListener('scroll',update,{passive:true});update();button.addEventListener('click',()=>{const open=nav.classList.toggle('open');button.setAttribute('aria-expanded',String(open));button.textContent=open?'×':'☰'});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');button.setAttribute('aria-expanded','false');button.textContent='☰'}));document.getElementById('year').textContent=new Date().getFullYear();})();
+</script></body></html>
